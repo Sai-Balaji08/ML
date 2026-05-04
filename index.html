@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning – 10 Educational Posters</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #050f1e;
+    --blue1:  #0a2540;
+    --blue2:  #0e3d6b;
+    --accent: #00c6a7;
+    --cyan:   #38d9f5;
+    --green:  #4ade80;
+    --white:  #f0f8ff;
+    --soft:   #cce8ff;
+    --dim:    #7ab3d4;
+    --card:   rgba(255,255,255,0.04);
+    --border: rgba(0,198,167,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #04091400;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+  }
+
+  /* ─── SLIDESHOW WRAPPER ─── */
+  .slideshow {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── POSTER SHELL ─── */
+  .poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .55s ease, transform .55s ease;
+    transform: translateX(60px);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+  }
+  .poster.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .poster.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    pointer-events: none;
+  }
+
+  /* ─── COMMON STRUCTURAL PIECES ─── */
+  .poster-header {
+    padding: clamp(28px,4vh,56px) clamp(32px,6vw,80px) 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0,198,167,.12);
+    border: 1px solid rgba(0,198,167,.35);
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-bottom: 20px;
+  }
+  .badge svg { flex-shrink: 0; }
+  .poster h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .poster h2 span { color: var(--accent); }
+  .poster-body { flex: 1; padding: clamp(18px,2.5vh,32px) clamp(32px,6vw,80px) clamp(24px,4vh,56px); display: flex; flex-direction: column; gap: clamp(10px,1.8vh,22px); overflow: hidden; }
+  .rule { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--cyan)); border-radius: 4px; margin-bottom: 6px; }
+
+  /* ─── BACKGROUND DECORATIONS ─── */
+  .deco { position: absolute; pointer-events: none; }
+
+  /* grid dots */
+  .dots-bg {
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle, rgba(56,217,245,.12) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: .5;
+  }
+
+  /* glow orb */
+  .orb {
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .35;
+  }
+
+  /* footer strip */
+  .footer-strip {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--cyan), var(--green));
+  }
+  .poster-num {
+    position: absolute;
+    top: clamp(28px,4vh,48px); right: clamp(32px,6vw,80px);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(60px,8vw,110px);
+    font-weight: 800;
+    color: rgba(255,255,255,.04);
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* ─── SHARED COMPONENT STYLES ─── */
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(12px,1.8vh,20px) clamp(16px,2vw,24px);
+  }
+  .info-card p { font-size: clamp(13px,1.4vw,16px); line-height: 1.65; color: var(--soft); }
+  .info-card strong { color: var(--white); }
+
+  /* ──────────────────────────────────────────────
+     POSTER 1 – What is Machine Learning?
+  ────────────────────────────────────────────── */
+  #p1 { background: linear-gradient(155deg, #050f1e 0%, #0b2540 100%); }
+  #p1 .orb1 { width: 380px; height: 380px; background: var(--accent); top:-80px; right:-80px; }
+  #p1 .orb2 { width: 300px; height: 300px; background: var(--cyan);  bottom:-60px; left:-60px; }
+
+  .p1-def {
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    background: rgba(0,198,167,.06);
+    border-radius: 0 10px 10px 0;
+  }
+  .p1-def p { font-size: 15px; line-height: 1.7; color: var(--soft); }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .flow-node {
+    flex: 1;
+    background: rgba(56,217,245,.08);
+    border: 1px solid rgba(56,217,245,.3);
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+  }
+  .flow-node .fn-icon { font-size: 26px; margin-bottom: 8px; }
+  .flow-node .fn-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+  .flow-node .fn-sub { font-size: 11px; color: var(--dim); margin-top: 3px; }
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 22px;
+    padding: 0 6px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ──────────────────────────────────────────────
+     POSTER 2 – How ML Works
+  ────────────────────────────────────────────── */
+  #p2 { background: linear-gradient(155deg, #040d1a 0%, #0a2035 100%); }
+  #p2 .orb1 { width: 400px; height: 400px; background: #0e4d8a; top:-100px; left:-100px; }
+
+  .step-list { display: flex; flex-direction: column; gap: 12px; }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 15px;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .step-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .step-text p { font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 3 – Types of ML
+  ────────────────────────────────────────────── */
+  #p3 { background: linear-gradient(155deg, #04111e 0%, #091e33 100%); }
+  #p3 .orb1 { width: 350px; height: 350px; background: #154f3a; bottom:-80px; right:-60px; }
+
+  .type-cards { display: flex; flex-direction: column; gap: 14px; }
+  .type-card {
+    border-radius: 14px;
+    padding: 20px 22px;
+    border: 1px solid;
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .type-card.supervised   { background: rgba(0,198,167,.07); border-color: rgba(0,198,167,.4); }
+  .type-card.unsupervised { background: rgba(56,217,245,.07); border-color: rgba(56,217,245,.35); }
+  .type-card.reinforcement{ background: rgba(74,222,128,.07); border-color: rgba(74,222,128,.35); }
+  .type-icon { font-size: 32px; flex-shrink: 0; }
+  .type-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .type-card.supervised h4   { color: var(--accent); }
+  .type-card.unsupervised h4 { color: var(--cyan); }
+  .type-card.reinforcement h4{ color: var(--green); }
+  .type-card p { font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+  .type-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    padding: 3px 10px;
+    margin-top: 8px;
+  }
+  .type-card.supervised .type-tag   { background: rgba(0,198,167,.2); color: var(--accent); }
+  .type-card.unsupervised .type-tag { background: rgba(56,217,245,.2); color: var(--cyan); }
+  .type-card.reinforcement .type-tag{ background: rgba(74,222,128,.2); color: var(--green); }
+
+  /* ──────────────────────────────────────────────
+     POSTER 4 – Real-Life Applications
+  ────────────────────────────────────────────── */
+  #p4 { background: linear-gradient(155deg, #040d1b 0%, #0b2540 100%); }
+  #p4 .orb1 { width: 420px; height: 420px; background: #0a3d6b; top:-80px; right:-100px; }
+
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .app-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .app-tile .app-icon { font-size: 34px; margin-bottom: 10px; }
+  .app-tile h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent); margin-bottom: 6px;
+  }
+  .app-tile p { font-size: 11.5px; color: var(--dim); line-height: 1.5; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 5 – AI vs ML vs DL
+  ────────────────────────────────────────────── */
+  #p5 { background: linear-gradient(155deg, #030c18 0%, #0a2035 100%); }
+  #p5 .orb1 { width: 500px; height: 500px; background: #082844; top:50%; left:50%; transform:translate(-50%,-50%); }
+
+  .venn-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+  }
+  .venn-svg { width: 100%; max-width: 420px; }
+
+  .compare-table { display: flex; flex-direction: column; gap: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .cmp-row { display: flex; }
+  .cmp-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .cmp-cell {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    border-right: 1px solid var(--border);
+  }
+  .cmp-cell:last-child { border-right: none; }
+  .cmp-head { background: rgba(255,255,255,.05); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .cmp-head.ai  { color: var(--cyan); }
+  .cmp-head.ml  { color: var(--accent); }
+  .cmp-head.dl  { color: var(--green); }
+  .cmp-cell.body { color: var(--dim); line-height: 1.5; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 6 – ML in Daily Life
+  ────────────────────────────────────────────── */
+  #p6 { background: linear-gradient(155deg, #05101e 0%, #0b2337 100%); }
+  #p6 .orb1 { width: 350px; height: 350px; background: #0e5f5a; bottom:-80px; left:-60px; }
+
+  .daily-list { display: flex; flex-direction: column; gap: 12px; }
+  .daily-item {
+    display: flex; align-items: center; gap: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .daily-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0,198,167,.2), rgba(56,217,245,.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1px solid rgba(56,217,245,.25);
+  }
+  .daily-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13.5px; font-weight: 700;
+    color: var(--white); margin-bottom: 3px;
+  }
+  .daily-text p { font-size: 12px; color: var(--dim); line-height: 1.4; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 7 – Advantages & Challenges
+  ────────────────────────────────────────────── */
+  #p7 { background: linear-gradient(155deg, #04101e 0%, #091d30 100%); }
+  #p7 .orb1 { width: 300px; height: 300px; background: var(--accent); top:-60px; right:-60px; }
+  #p7 .orb2 { width: 300px; height: 300px; background: #b40e0e;      bottom:-60px; left:-60px; }
+
+  .split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+  .adv-col, .chal-col { display: flex; flex-direction: column; gap: 10px; }
+  .col-head {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .col-head.adv  { background: rgba(0,198,167,.15); color: var(--accent); }
+  .col-head.chal { background: rgba(255,80,80,.15);  color: #ff6b6b; }
+  .list-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 12.5px; color: var(--dim); line-height: 1.5;
+  }
+  .list-item .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .dot.green { background: var(--accent); }
+  .dot.red   { background: #ff6b6b; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 8 – Future of ML
+  ────────────────────────────────────────────── */
+  #p8 { background: linear-gradient(155deg, #030b17 0%, #081929 100%); }
+  #p8 .orb1 { width: 450px; height: 450px; background: #0b2d5a; top:50%; left:50%; transform:translate(-50%,-50%); }
+
+  .future-items { display: flex; flex-direction: column; gap: 14px; }
+  .future-item {
+    display: flex; gap: 16px;
+    align-items: flex-start;
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 1px solid;
+  }
+  .fi-1 { background: rgba(56,217,245,.06); border-color: rgba(56,217,245,.3); }
+  .fi-2 { background: rgba(0,198,167,.06);  border-color: rgba(0,198,167,.3); }
+  .fi-3 { background: rgba(74,222,128,.06); border-color: rgba(74,222,128,.3); }
+  .future-item .fi-icon { font-size: 30px; flex-shrink: 0; }
+  .future-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .fi-1 h4 { color: var(--cyan); }
+  .fi-2 h4 { color: var(--accent); }
+  .fi-3 h4 { color: var(--green); }
+  .future-item p { font-size: 12.5px; color: var(--dim); line-height: 1.5; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 9 – ML for Sustainability
+  ────────────────────────────────────────────── */
+  #p9 { background: linear-gradient(155deg, #040f0b 0%, #082416 100%); }
+  #p9 .orb1 { width: 400px; height: 400px; background: #0d4f2a; top:-80px; right:-80px; }
+  #p9 .orb2 { width: 280px; height: 280px; background: #0a3d1e; bottom:-60px; left:-60px; }
+
+  .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .eco-card {
+    background: rgba(74,222,128,.06);
+    border: 1px solid rgba(74,222,128,.25);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .eco-card .eco-icon { font-size: 32px; margin-bottom: 10px; }
+  .eco-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--green); margin-bottom: 6px;
+  }
+  .eco-card p { font-size: 11.5px; color: var(--dim); line-height: 1.5; }
+  .eco-wide { grid-column: 1 / -1; text-align: left; display: flex; gap: 16px; align-items: center; }
+  .eco-wide .eco-icon { font-size: 36px; }
+
+  /* ──────────────────────────────────────────────
+     POSTER 10 – Conclusion
+  ────────────────────────────────────────────── */
+  #p10 { background: linear-gradient(155deg, #040d1a 0%, #091e30 100%); }
+  #p10 .orb1 { width: 500px; height: 500px; background: #0a3060; top:50%; left:50%; transform:translate(-50%,-50%); }
+
+  .quote-block {
+    border: 1px solid rgba(0,198,167,.35);
+    border-radius: 16px;
+    padding: 28px 28px;
+    background: rgba(0,198,167,.05);
+    text-align: center;
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Syne', sans-serif;
+    font-size: 80px;
+    line-height: .6;
+    color: rgba(0,198,167,.2);
+    margin-bottom: 10px;
+  }
+  .quote-block p {
+    font-size: 18px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  .pillars { display: flex; gap: 12px; }
+  .pillar {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .pillar .p-icon { font-size: 28px; margin-bottom: 8px; }
+  .pillar h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  .cta-bar {
+    background: linear-gradient(90deg, rgba(0,198,167,.15), rgba(56,217,245,.1));
+    border: 1px solid rgba(56,217,245,.3);
+    border-radius: 12px;
+    padding: 18px 22px;
+    text-align: center;
+  }
+  .cta-bar p {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: .05em;
+  }
+
+  /* ─── NAVIGATION ─── */
+  .nav-bar {
+    position: fixed;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(5,15,30,.75);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 20px;
+    backdrop-filter: blur(12px);
+  }
+  .nav-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(0,198,167,.1);
+    color: var(--accent);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .15s;
+  }
+  .nav-btn:hover { background: rgba(0,198,167,.25); transform: scale(1.08); }
+  .nav-btn:disabled { opacity: .3; cursor: default; transform: none; }
+  .nav-counter {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--dim);
+    min-width: 52px; text-align: center;
+    letter-spacing: .06em;
+  }
+  .nav-dots {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .dot-ind {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .dot-ind.on { background: var(--accent); transform: scale(1.3); }
+
+  /* step-list scrollable on very short screens */
+  .step-list, .daily-list, .type-cards, .future-items { overflow: hidden; }
+
+  /* print helpers */
+  @media print {
+    body { padding: 0; background: #fff; }
+    .grid { grid-template-columns: 1fr; gap: 0; }
+    .poster { page-break-after: always; border-radius: 0; aspect-ratio: 2/3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slideshow" id="slideshow">
+
+<!-- ══════════════════════════════════════════
+     POSTER 1 — What is Machine Learning?
+══════════════════════════════════════════ -->
+<div class="poster" id="p1">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="deco orb orb2"></div>
+  <div class="poster-num">01</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">
+      <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="5" r="2" fill="currentColor"/></svg>
+      Introduction
+    </div>
+    <h2>What is <span>Machine</span><br>Learning?</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="p1-def">
+      <p>Machine Learning is a branch of Artificial Intelligence that enables computers to <strong>learn from data</strong> and improve over time — without being explicitly programmed for every task.</p>
+    </div>
+
+    <div class="info-card">
+      <p>💡 Instead of writing rules by hand, we <strong>feed data to an algorithm</strong>, which finds patterns and makes decisions automatically.</p>
+    </div>
+
+    <!-- Data → Model → Prediction diagram -->
+    <div>
+      <p style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;font-family:'Syne',sans-serif;font-weight:700;">Core Flow</p>
+      <div class="flow-row">
+        <div class="flow-node">
+          <div class="fn-icon">🗄️</div>
+          <div class="fn-label">Data</div>
+          <div class="fn-sub">Raw input</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <div class="fn-icon">🧠</div>
+          <div class="fn-label">Model</div>
+          <div class="fn-sub">Learns patterns</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <div class="fn-icon">🎯</div>
+          <div class="fn-label">Prediction</div>
+          <div class="fn-sub">Smart output</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-top:auto;">
+      <p>📊 <strong>Examples:</strong> Email spam filters, product recommendations, voice recognition — all powered by ML.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 2 — How Machine Learning Works
+══════════════════════════════════════════ -->
+<div class="poster" id="p2">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">02</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Process</div>
+    <h2>How <span>Machine<br>Learning</span> Works</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>📥 Data Collection</h4>
+          <p>Gather large volumes of relevant, high-quality data — images, text, numbers, or sensor readings.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>🔧 Data Preprocessing</h4>
+          <p>Clean, normalize, and format data. Remove noise and handle missing values for better learning.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>🧠 Model Training</h4>
+          <p>Feed prepared data into an algorithm. The model adjusts its internal parameters to minimize errors.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <h4>📊 Evaluation</h4>
+          <p>Test the model on unseen data to measure its accuracy and identify areas of improvement.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-text">
+          <h4>🚀 Deployment & Prediction</h4>
+          <p>Deploy the model to make real-time predictions on new, incoming data in production.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 3 — Types of Machine Learning
+══════════════════════════════════════════ -->
+<div class="poster" id="p3">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">03</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Taxonomy</div>
+    <h2>Types of <span>Machine</span><br>Learning</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="type-cards">
+      <div class="type-card supervised">
+        <div class="type-icon">🏫</div>
+        <div>
+          <h4>Supervised Learning</h4>
+          <p>The model learns from <strong>labelled data</strong> — input-output pairs are provided. It learns to map inputs to correct outputs.</p>
+          <span class="type-tag">Spam Detection · Image Classification · Price Prediction</span>
+        </div>
+      </div>
+      <div class="type-card unsupervised">
+        <div class="type-icon">🔍</div>
+        <div>
+          <h4>Unsupervised Learning</h4>
+          <p>The model finds <strong>hidden patterns</strong> in unlabelled data — no guidance on what to look for.</p>
+          <span class="type-tag">Customer Segmentation · Anomaly Detection · Clustering</span>
+        </div>
+      </div>
+      <div class="type-card reinforcement">
+        <div class="type-icon">🎮</div>
+        <div>
+          <h4>Reinforcement Learning</h4>
+          <p>An agent <strong>learns by trial and error</strong>, receiving rewards for good actions and penalties for bad ones.</p>
+          <span class="type-tag">Game AI · Robotics · Autonomous Driving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 4 — Real-Life Applications
+══════════════════════════════════════════ -->
+<div class="poster" id="p4">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">04</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Applications</div>
+    <h2><span>Real-Life</span><br>ML Applications</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="app-grid">
+      <div class="app-tile">
+        <div class="app-icon">🎬</div>
+        <h4>Netflix</h4>
+        <p>Recommends shows based on viewing history & preferences using collaborative filtering.</p>
+      </div>
+      <div class="app-tile">
+        <div class="app-icon">🛒</div>
+        <h4>Amazon</h4>
+        <p>"Customers also bought" — powered by purchase pattern analysis and ML algorithms.</p>
+      </div>
+      <div class="app-tile">
+        <div class="app-icon">📷</div>
+        <h4>Face Recognition</h4>
+        <p>Smartphones unlock using CNN-based facial feature detection in milliseconds.</p>
+      </div>
+      <div class="app-tile">
+        <div class="app-icon">🚗</div>
+        <h4>Self-Driving Cars</h4>
+        <p>Detect objects, read signs, and navigate roads using real-time sensor data and RL.</p>
+      </div>
+      <div class="app-tile">
+        <div class="app-icon">🏥</div>
+        <h4>Healthcare</h4>
+        <p>Diagnose diseases from X-rays and MRIs with accuracy rivalling expert radiologists.</p>
+      </div>
+      <div class="app-tile">
+        <div class="app-icon">💬</div>
+        <h4>Chatbots</h4>
+        <p>Understand natural language, answer questions, and hold context-aware conversations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 5 — AI vs ML vs Deep Learning
+══════════════════════════════════════════ -->
+<div class="poster" id="p5">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">05</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Comparison</div>
+    <h2>AI vs ML vs<br><span>Deep Learning</span></h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <!-- Nested circles diagram -->
+    <div style="display:flex;justify-content:center;">
+      <svg class="venn-svg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- AI outer -->
+        <ellipse cx="200" cy="120" rx="190" ry="110" fill="rgba(56,217,245,0.06)" stroke="rgba(56,217,245,0.5)" stroke-width="1.5"/>
+        <text x="34" y="64" fill="#38d9f5" font-family="Syne,sans-serif" font-weight="700" font-size="13" letter-spacing="1">ARTIFICIAL INTELLIGENCE</text>
+        <!-- ML middle -->
+        <ellipse cx="220" cy="128" rx="130" ry="74" fill="rgba(0,198,167,0.08)" stroke="rgba(0,198,167,0.5)" stroke-width="1.5"/>
+        <text x="108" y="79" fill="#00c6a7" font-family="Syne,sans-serif" font-weight="700" font-size="12">MACHINE LEARNING</text>
+        <!-- DL inner -->
+        <ellipse cx="235" cy="136" rx="72" ry="40" fill="rgba(74,222,128,0.12)" stroke="rgba(74,222,128,0.6)" stroke-width="1.5"/>
+        <text x="193" y="140" fill="#4ade80" font-family="Syne,sans-serif" font-weight="700" font-size="11" text-anchor="middle">DEEP</text>
+        <text x="193" y="154" fill="#4ade80" font-family="Syne,sans-serif" font-weight="700" font-size="11" text-anchor="middle">LEARNING</text>
+      </svg>
+    </div>
+
+    <div class="compare-table">
+      <div class="cmp-row">
+        <div class="cmp-cell cmp-head ai">Artificial Intelligence</div>
+        <div class="cmp-cell cmp-head ml">Machine Learning</div>
+        <div class="cmp-cell cmp-head dl">Deep Learning</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell body">Broadest field — any technique making machines intelligent</div>
+        <div class="cmp-cell body">Subset of AI — learns from data without explicit rules</div>
+        <div class="cmp-cell body">Subset of ML — uses neural networks with many layers</div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-cell body">Chess engines, expert systems</div>
+        <div class="cmp-cell body">Decision trees, SVM, regression</div>
+        <div class="cmp-cell body">Image recognition, GPT, AlphaGo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 6 — ML in Daily Life
+══════════════════════════════════════════ -->
+<div class="poster" id="p6">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">06</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Everyday AI</div>
+    <h2>ML in<br><span>Your Daily Life</span></h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <p style="font-size:13px;color:var(--dim);line-height:1.6;">Machine Learning is invisibly woven into dozens of moments you experience every single day.</p>
+
+    <div class="daily-list">
+      <div class="daily-item">
+        <div class="daily-icon">📱</div>
+        <div class="daily-text">
+          <h4>Face Unlock / Fingerprint</h4>
+          <p>Your phone uses biometric ML models to recognise you in milliseconds, every morning.</p>
+        </div>
+      </div>
+      <div class="daily-item">
+        <div class="daily-icon">🎵</div>
+        <div class="daily-text">
+          <h4>Music & Video Recommendations</h4>
+          <p>Spotify, YouTube, and Netflix predict what you'll love next based on your past behaviour.</p>
+        </div>
+      </div>
+      <div class="daily-item">
+        <div class="daily-icon">🗣️</div>
+        <div class="daily-text">
+          <h4>Voice Assistants</h4>
+          <p>Siri, Alexa, and Google Assistant use NLP models to understand speech and intent.</p>
+        </div>
+      </div>
+      <div class="daily-item">
+        <div class="daily-icon">📧</div>
+        <div class="daily-text">
+          <h4>Spam & Fraud Detection</h4>
+          <p>Your inbox and bank automatically flag suspicious messages using classification models.</p>
+        </div>
+      </div>
+      <div class="daily-item">
+        <div class="daily-icon">🗺️</div>
+        <div class="daily-text">
+          <h4>Navigation & Traffic</h4>
+          <p>Google Maps predicts real-time traffic and suggests fastest routes using ML forecasting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 7 — Advantages & Challenges
+══════════════════════════════════════════ -->
+<div class="poster" id="p7">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="deco orb orb2"></div>
+  <div class="poster-num">07</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Analysis</div>
+    <h2><span>Advantages</span> &<br>Challenges</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="split-cols">
+      <div class="adv-col">
+        <div class="col-head adv">✅ Advantages</div>
+        <div class="list-item"><div class="dot green"></div><span>Automates repetitive tasks at massive scale</span></div>
+        <div class="list-item"><div class="dot green"></div><span>Detects patterns invisible to humans</span></div>
+        <div class="list-item"><div class="dot green"></div><span>Improves accuracy over time with more data</span></div>
+        <div class="list-item"><div class="dot green"></div><span>Personalises user experiences in real time</span></div>
+        <div class="list-item"><div class="dot green"></div><span>Handles multi-dimensional complex data</span></div>
+        <div class="list-item"><div class="dot green"></div><span>Faster decision-making in critical sectors</span></div>
+      </div>
+      <div class="chal-col">
+        <div class="col-head chal">⚠️ Challenges</div>
+        <div class="list-item"><div class="dot red"></div><span>Requires large, high-quality datasets</span></div>
+        <div class="list-item"><div class="dot red"></div><span>Models can be biased by training data</span></div>
+        <div class="list-item"><div class="dot red"></div><span>Black-box decisions lack explainability</span></div>
+        <div class="list-item"><div class="dot red"></div><span>High computational costs for training</span></div>
+        <div class="list-item"><div class="dot red"></div><span>Privacy concerns with personal data</span></div>
+        <div class="list-item"><div class="dot red"></div><span>Overfitting on training data</span></div>
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-top:auto;">
+      <p>⚖️ Understanding both sides helps engineers build <strong>fair, reliable, and transparent</strong> ML systems.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 8 — Future of Machine Learning
+══════════════════════════════════════════ -->
+<div class="poster" id="p8">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">08</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Horizon</div>
+    <h2>The Future of<br><span>Machine Learning</span></h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="future-items">
+      <div class="future-item fi-1">
+        <div class="fi-icon">🏙️</div>
+        <div>
+          <h4>Smart Cities</h4>
+          <p>ML will optimise traffic flow, energy grids, and public services in real time — reducing waste and improving quality of life for millions.</p>
+        </div>
+      </div>
+      <div class="future-item fi-2">
+        <div class="fi-icon">🩺</div>
+        <div>
+          <h4>Precision Healthcare</h4>
+          <p>Personalised drug discovery, early cancer detection, and AI surgical assistants will revolutionise how we treat and prevent disease.</p>
+        </div>
+      </div>
+      <div class="future-item fi-3">
+        <div class="fi-icon">🤖</div>
+        <div>
+          <h4>Intelligent Automation</h4>
+          <p>From warehouses to creative writing, ML will automate cognitively demanding tasks — augmenting human capability across every industry.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card" style="margin-top:auto;">
+      <p>🔭 Researchers predict that by 2030, <strong>ML will contribute $15.7 trillion</strong> to the global economy — more than India and China combined today.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 9 — ML for Sustainability
+══════════════════════════════════════════ -->
+<div class="poster" id="p9">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="deco orb orb2"></div>
+  <div class="poster-num">09</div>
+  <div class="footer-strip" style="background:linear-gradient(90deg,#4ade80,#00c6a7,#38d9f5);"></div>
+
+  <div class="poster-header">
+    <div class="badge" style="color:var(--green);background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35);">
+      Sustainability
+    </div>
+    <h2>ML for a<br><span style="color:var(--green);">Greener Planet</span></h2>
+    <div class="rule" style="background:linear-gradient(90deg,var(--green),var(--accent));"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="eco-grid">
+      <div class="eco-card">
+        <div class="eco-icon">🌦️</div>
+        <h4>Climate Prediction</h4>
+        <p>ML models analyse satellite & sensor data to forecast extreme weather and track climate change.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-icon">🌾</div>
+        <h4>Smart Farming</h4>
+        <p>Precision agriculture uses ML to optimise irrigation, detect crop disease, and maximise yields.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-icon">♻️</div>
+        <h4>Waste Management</h4>
+        <p>Computer vision automatically sorts recyclables from landfill waste with high accuracy.</p>
+      </div>
+      <div class="eco-card">
+        <div class="eco-icon">⚡</div>
+        <h4>Energy Optimisation</h4>
+        <p>Neural networks balance smart grids and predict renewable energy generation from solar & wind.</p>
+      </div>
+      <div class="eco-card eco-wide">
+        <div class="eco-icon">🌊</div>
+        <div>
+          <h4>Ocean & Biodiversity Monitoring</h4>
+          <p>ML analyses underwater drone footage and acoustic data to track species health and detect illegal fishing in real time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     POSTER 10 — Conclusion / Impact
+══════════════════════════════════════════ -->
+<div class="poster" id="p10">
+  <div class="deco dots-bg"></div>
+  <div class="deco orb orb1"></div>
+  <div class="poster-num">10</div>
+  <div class="footer-strip"></div>
+
+  <div class="poster-header">
+    <div class="badge">Conclusion</div>
+    <h2>Machine Learning:<br><span>Shaping the Future</span></h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="poster-body">
+    <div class="quote-block">
+      <div class="quote-mark">"</div>
+      <p>The question of whether a machine can think is no more interesting than the question of whether a submarine can swim — the real question is what machines can <em>create</em>.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="p-icon">🔬</div>
+        <h4>Discover</h4>
+      </div>
+      <div class="pillar">
+        <div class="p-icon">🛠️</div>
+        <h4>Build</h4>
+      </div>
+      <div class="pillar">
+        <div class="p-icon">🌍</div>
+        <h4>Impact</h4>
+      </div>
+      <div class="pillar">
+        <div class="p-icon">🚀</div>
+        <h4>Innovate</h4>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <p>Machine Learning is not just a technology — it is a <strong>new way of thinking</strong>. Every dataset is a story waiting to be told. Every model is a question being answered. <strong>The future belongs to those who learn.</strong></p>
+    </div>
+
+    <div class="cta-bar">
+      <p>🎓 Start learning today — the world needs curious, bold AI engineers.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.slideshow -->
+
+<!-- Navigation -->
+<nav class="nav-bar">
+  <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled>&#8592;</button>
+  <div class="nav-dots" id="navDots"></div>
+  <span class="nav-counter" id="counter">1 / 10</span>
+  <button class="nav-btn" id="nextBtn" onclick="navigate(1)">&#8594;</button>
+</nav>
+
+<script>
+  const posters = document.querySelectorAll('.poster');
+  const dots = document.getElementById('navDots');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+
+  // Build dots
+  posters.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot-ind' + (i === 0 ? ' on' : '');
+    d.onclick = () => goTo(i);
+    dots.appendChild(d);
+  });
+
+  function goTo(idx) {
+    if (idx === current) return;
+    const dir = idx > current ? 1 : -1;
+    posters[current].classList.remove('active');
+    posters[current].classList.add('exit-left');
+    setTimeout(() => posters[current < idx ? current : idx + (dir > 0 ? 0 : 1) ].classList.remove('exit-left'), 600);
+    // reset previous exit
+    posters.forEach((p, i) => { if (i !== idx) { p.classList.remove('active'); } });
+    current = idx;
+    posters[current].classList.add('active');
+    document.querySelectorAll('.dot-ind').forEach((d, i) => d.classList.toggle('on', i === current));
+    counter.textContent = (current + 1) + ' / ' + posters.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === posters.length - 1;
+  }
+
+  function navigate(dir) { goTo(Math.max(0, Math.min(posters.length - 1, current + dir))); }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   navigate(-1);
+  });
+
+  // Touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend',   e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) navigate(dx > 0 ? 1 : -1);
+  });
+
+  // Init first slide
+  posters[0].classList.add('active');
+</script>
+
+</body>
+</html>
